@@ -6,16 +6,27 @@ import java.io.IOException;
 public class Task02Main {
 
     public static void main(String[] args) throws IOException {
+        File file = new File("savedlist_test.bin");
 
-        File file = new File("./testlist.dat");
+        SavedList<String> list = new SavedList<>(file);
 
-        SavedList<String> list1 = new SavedList<>(file);
-        list1.add("Z");
-        System.out.println("list1: " + list1);
+        // Добавляем
+        list.add("A");
+        list.add("B");
+        list.add(0, "Start");
+        System.out.println(list);
 
-        SavedList<String> list2 = new SavedList<>(file);
-        System.out.println("list2: " + list2);
+        // Замена
+        list.set(1, "X");
+        System.out.println(list);
 
+        // Удаление
+        list.remove(0);
+        System.out.println(list);
+
+        // Проверка загрузки из файла
+        SavedList<String> newList = new SavedList<>(file);
+        System.out.println(newList);
     }
 
 }
